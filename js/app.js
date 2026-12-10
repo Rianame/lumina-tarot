@@ -132,6 +132,7 @@
       front.className = "card-face card-front";
       front.innerHTML =
         `<span class="card-num">${String(entry.card.id).padStart(2, "0")}</span>` +
+        `<span class="card-art"><span class="card-icon">${entry.card.icon || ""}</span></span>` +
         `<span class="card-name">${escapeHtml(entry.card.name)}</span>` +
         `<span class="card-en">${escapeHtml(entry.card.en)}</span>` +
         `<span class="card-orient">${TarotReading.orientationText(entry.orientation)}</span>`;
