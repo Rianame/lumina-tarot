@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星芒塔罗 · Lumina Tarot</title>
+  <meta name="description" content="ins 华丽风纯静态塔罗应用：输入问题、选择牌阵、抽牌翻牌，AI 结合牌面给出解读，离线内置静态牌义兜底。" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-stars" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <p class="hero-eyebrow">✦ LUMINA TAROT ✦</p>
+      <h1 class="hero-title">星芒塔罗</h1>
+      <p class="hero-sub">在月光与金箔之间，聆听牌面给你的指引</p>
+    </header>
+
+    <!-- 提问与牌阵 -->
+    <section class="panel glass" id="question-panel">
+      <label class="field-label" for="question-input">你想问的问题</label>
+      <textarea id="question-input" rows="3"
+        placeholder="例如：这段关系接下来会如何发展？我近期适合换工作吗？" maxlength="300"></textarea>
+
+      <div class="field-label spread-label">选择牌阵</div>
+      <div class="spread-options" role="radiogroup" aria-label="牌阵选择">
+        <button type="button" class="spread-option selected" data-spread="single" role="radio" aria-checked="true">
+          <span class="spread-name">每日指引</span>
+          <span class="spread-desc">单张牌 · 当下核心提示</span>
+        </button>
+        <button type="button" class="spread-option" data-spread="triple" role="radio" aria-checked="false">
+          <span class="spread-name">过去 · 现在 · 未来</span>
+          <span class="spread-desc">三张牌 · 梳理脉络与走向</span>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-gold" id="draw-btn">洗牌并抽牌</button>
+        <button type="button" class="btn btn-ghost" id="settings-btn" aria-haspopup="dialog">AI 接口设置</button>
+      </div>
+    </section>
+
+    <!-- 牌面舞台 -->
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="stage-empty" id="stage-empty">牌组静候在此，写下问题后开始你的抽牌</div>
+      <div class="card-row" id="card-row"></div>
+    </section>
+
+    <!-- 解读结果 -->
+    <section class="panel glass reading hidden" id="reading-panel">
+      <div class="reading-head">
+        <h2>牌面解读</h2>
+        <span class="reading-source" id="reading-source"></span>
+      </div>
+      <div class="reading-body" id="reading-body"></div>
+      <div class="action-row">
+        <button type="button" class="btn btn-ghost" id="again-btn">再抽一次</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      塔罗解读仅供自我觉察与娱乐参考，重大决定请结合现实理性判断。
+    </footer>
+  </main>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-mask hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal glass">
+      <div class="modal-head">
+        <h2 id="settings-title">AI 接口设置</h2>
+        <button type="button" class="modal-close" id="settings-close" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-note">
+        兼容 OpenAI Chat Completions 接口（火山方舟 Ark / DeepSeek / OpenAI / Gemini 兼容端点等）。
+        Key 仅保存在当前浏览器 localStorage，不会写入仓库或随页面上传。
+      </p>
+
+      <label class="field-label" for="preset-select">厂商预设</label>
+      <select id="preset-select">
+        <option value="">自定义</option>
+      </select>
+
+      <label class="field-label" for="base-url">Base URL</label>
+      <input type="text" id="base-url" placeholder="https://api.example.com/v1" autocomplete="off" />
+
+      <label class="field-label" for="model-name">模型名称（Model ID）</label>
+      <input type="text" id="model-name" placeholder="填写你开通的模型 ID" autocomplete="off" />
+
+      <label class="field-label" for="api-key">API Key</label>
+      <input type="password" id="api-key" placeholder="sk-..." autocomplete="off" />
+
+      <p class="modal-warn">
+        注意：纯静态页面中的 Key 对访问者可见，请勿在公开设备长期留存；正式上线建议由后端代理转发请求（详见 README）。
+      </p>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-ghost" id="settings-clear">清除本地配置</button>
+        <button type="button" class="btn btn-gold" id="settings-save">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
